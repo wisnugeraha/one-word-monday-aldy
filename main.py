@@ -31,8 +31,23 @@ def emit():
         f.write(WORD + "\n")
 
 
+def confirm():
+    """Re-read /output/entry.txt and exit 1 on mismatch."""
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+    if content != WORD + "\n":
+        sys.exit(1)
+
+
+def report():
+    """Print the entry word's char count."""
+    print(f"entry: {WORD!r} ({len(WORD)} chars)")
+
+
 def main():
     emit()
+    confirm()
+    report()
 
 
 if __name__ == "__main__":
